@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { CircleCheck, FileDown, FileSpreadsheet, GraduationCap, HeartHandshake, KeyRound, TriangleAlert, UserPlus } from "lucide-react";
 import { db } from "@/app/contexto";
-import { anioActivo, nombreCompleto, seccionesDetalle } from "@/datos/consultas";
+import { anioActivo, matriculaActual, nombreCompleto, seccionesDetalle } from "@/datos/consultas";
 import { descargarCredenciales, descargarCredencialesExcel, type Credencial } from "@/datos/credenciales";
 import { useCuentas, type NuevaCuenta } from "@/datos/cuentas";
 import { vivas } from "@/db/repositorio";
@@ -59,20 +59,27 @@ function FilaAcceso({ persona }: { persona: Persona }) {
       <Boton variante="vidrio" icono={fila.usuario_id ? KeyRound : UserPlus} onClick={accion} cargando={ocupado} disabled={!fila.dni}>
         {fila.usuario_id ? "Restablecer" : "Crear cuenta"}
       </Boton>
-      {clave && <DialogoCredencial titulo={clave.titulo} nombre={nombreCompleto(fila)} dni={fila.dni} clave={clave.clave} onCerrar={() => setClave(null)} />}
+      {clave && <DialogoCredencial titulo={clave.titulo} nombre={nombreCompleto(fila)} dni={fila.dni} clave={clave.clave} onCerrar={() => setClave(null)}
+        rol={tabla === "estudiante" ? "Estudiante" : "Apoderado(a)"} detalle={persona.detalle} seccion={persona.seccion} />}
     </div>
   );
 }
 
 /** Sección "Acceso a la app" de la ficha del estudiante. */
 export function AccesoFicha({ estudiante, apoderados }: { estudiante: Estudiante; apoderados: { a: Apoderado | undefined; parentesco: string }[] }) {
+  // La sección actual del estudiante va en su tarjeta de acceso.
+  const seccion = useLiveQuery(async () => {
+    const m = await matriculaActual(estudiante.id);
+    const anio = await anioActivo();
+    return m && anio ? (await seccionesDetalle(anio.id)).find((x) => x.id === m.seccion_id)?.nombreLargo : undefined;
+  }, [estudiante.id]);
   return (
     <section className="aparecer space-y-2">
       <h2 className="etiqueta px-1">Acceso a la app</h2>
       <Tarjeta className="divide-y divide-sup/70">
-        <FilaAcceso persona={{ tabla: "estudiante", fila: estudiante, detalle: "Estudiante" }} />
+        <FilaAcceso persona={{ tabla: "estudiante", fila: estudiante, detalle: "Estudiante", seccion }} />
         {apoderados.filter((x): x is { a: Apoderado; parentesco: string } => !!x.a).map(({ a, parentesco }) => (
-          <FilaAcceso key={a.id} persona={{ tabla: "apoderado", fila: a, detalle: parentesco }} />
+          <FilaAcceso key={a.id} persona={{ tabla: "apoderado", fila: a, detalle: `${parentesco} de ${estudiante.nombres} ${estudiante.apellidos}`, seccion }} />
         ))}
       </Tarjeta>
       <p className="px-2 text-xs text-tinta-suave">Cada persona ingresa con su DNI y una contraseña temporal que debe cambiar la primera vez. Necesita conexión a internet.</p>

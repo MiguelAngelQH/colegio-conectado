@@ -4,7 +4,7 @@ import { DESCRIPCION_NIVEL, NIVELES } from "@/dominio/notas";
 import { colegioActual, nombreCompleto } from "./consultas";
 import { dibujarInsignia } from "./insignia";
 
-const TEAL: [number, number, number] = [11, 110, 106];
+const AZUL: [number, number, number] = [30, 58, 138];
 
 export async function descargarReporte(p: {
   panel: Panel; colegio: string; ugel: string; alcance: string; periodo: string;
@@ -17,15 +17,15 @@ export async function descargarReporte(p: {
   const titulo = (texto: string, y: number) => {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10.5);
-    doc.setTextColor(...TEAL);
+    doc.setTextColor(...AZUL);
     doc.text(texto, 14, y);
-    doc.setTextColor(11, 46, 51);
+    doc.setTextColor(15, 30, 54);
     return y + 2;
   };
-  const tabla = { theme: "grid" as const, styles: { fontSize: 8, cellPadding: 1.6, lineColor: [200, 214, 216] as [number, number, number], lineWidth: 0.2, textColor: [11, 46, 51] as [number, number, number] },
-    headStyles: { fillColor: TEAL, textColor: 255, fontStyle: "bold" as const } };
+  const tabla = { theme: "grid" as const, styles: { fontSize: 8, cellPadding: 1.6, lineColor: [200, 214, 216] as [number, number, number], lineWidth: 0.2, textColor: [15, 30, 54] as [number, number, number] },
+    headStyles: { fillColor: AZUL, textColor: 255, fontStyle: "bold" as const } };
 
-  doc.setFillColor(...TEAL);
+  doc.setFillColor(...AZUL);
   doc.rect(0, 0, ancho, 24, "F");
   dibujarInsignia(doc, (await colegioActual())?.insignia, ancho - 24, 3, 18);
   doc.setTextColor(255, 255, 255);

@@ -8,12 +8,12 @@ import { NOMBRE_SITUACION } from "@/dominio/promocion";
 import { dibujarInsignia } from "./insignia";
 import { anioActivo, nombreCompleto, seccionesDetalle } from "./consultas";
 
-const TEAL: [number, number, number] = [11, 110, 106];
+const AZUL: [number, number, number] = [30, 58, 138];
 // Misma paleta que la app (la del mapa de calor del colegio): relleno de la celda + texto legible.
 const COLOR_NIVEL: Record<string, { fondo: [number, number, number]; texto: [number, number, number] }> = {
   AD: { fondo: [0, 112, 192], texto: [255, 255, 255] },
   A: { fondo: [0, 166, 81], texto: [255, 255, 255] },
-  B: { fondo: [255, 212, 0], texto: [11, 46, 51] },
+  B: { fondo: [255, 212, 0], texto: [15, 30, 54] },
   C: { fondo: [224, 36, 36], texto: [255, 255, 255] },
 };
 
@@ -47,7 +47,7 @@ export async function descargarLibretas(estudianteIds: string[], nombreArchivo: 
     const nivel = sec?.grado?.nivel;
 
     // Encabezado
-    doc.setFillColor(...TEAL);
+    doc.setFillColor(...AZUL);
     doc.rect(0, 0, ancho, 24, "F");
     dibujarInsignia(doc, colegio?.insignia, 8, 3, 18);
     doc.setTextColor(255, 255, 255);
@@ -58,7 +58,7 @@ export async function descargarLibretas(estudianteIds: string[], nombreArchivo: 
     doc.setFontSize(9);
     doc.text(`${colegio?.nombre ?? ""}  |  Código modular ${colegio?.codigo_modular ?? "-"}  |  ${colegio?.ugel ?? ""}`, ancho / 2, 17, { align: "center" });
 
-    doc.setTextColor(11, 46, 51);
+    doc.setTextColor(15, 30, 54);
     autoTable(doc, {
       startY: 29,
       theme: "plain",
@@ -96,8 +96,8 @@ export async function descargarLibretas(estudianteIds: string[], nombreArchivo: 
       head: [["Área", "Competencias", ...pers.map((p) => p.nombre.split(" ")[0]), "Final", "Conclusión descriptiva"]],
       body: cuerpo.length ? cuerpo : [[{ content: "Aún no hay calificaciones registradas.", styles: { halign: "center" } } as never]],
       theme: "grid",
-      styles: { fontSize: 7.5, cellPadding: 1.6, lineColor: [200, 214, 216], lineWidth: 0.2, textColor: [11, 46, 51] },
-      headStyles: { fillColor: TEAL, textColor: 255, fontStyle: "bold", halign: "center" },
+      styles: { fontSize: 7.5, cellPadding: 1.6, lineColor: [200, 214, 216], lineWidth: 0.2, textColor: [15, 30, 54] },
+      headStyles: { fillColor: AZUL, textColor: 255, fontStyle: "bold", halign: "center" },
       columnStyles: {
         0: { cellWidth: 26 },
         1: { cellWidth: 62 },
@@ -132,7 +132,7 @@ export async function descargarLibretas(estudianteIds: string[], nombreArchivo: 
       body: NIVELES.map((n) => [`${n} - ${DESCRIPCION_NIVEL[n].nombre}`, DESCRIPCION_NIVEL[n].texto]),
       theme: "plain",
       styles: { fontSize: 7, cellPadding: 1 },
-      headStyles: { fontStyle: "bold", textColor: TEAL },
+      headStyles: { fontStyle: "bold", textColor: AZUL },
       columnStyles: { 0: { cellWidth: 40, fontStyle: "bold" } },
     });
 
@@ -150,7 +150,7 @@ export async function descargarLibretas(estudianteIds: string[], nombreArchivo: 
       doc.text(String(nombre), x as number, y + 4, { align: "center" });
       doc.setTextColor(90, 110, 115);
       doc.text(String(cargo), x as number, y + 8, { align: "center" });
-      doc.setTextColor(11, 46, 51);
+      doc.setTextColor(15, 30, 54);
     });
   });
 

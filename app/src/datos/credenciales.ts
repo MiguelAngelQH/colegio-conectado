@@ -35,23 +35,23 @@ export async function descargarCredenciales(p: { colegio: string; titulo: string
     doc.roundedRect(x, y, w, h, 3, 3, "S");
     doc.setLineDashPattern([], 0);
 
-    doc.setFillColor(11, 110, 106);
+    doc.setFillColor(30, 58, 138);
     doc.roundedRect(x + 4, y + 4, w - 8, 7, 1.5, 1.5, "F");
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8);
     doc.text("COLEGIO CONECTADO · ACCESO", x + 6.5, y + 8.8);
 
-    doc.setTextColor(11, 46, 51);
+    doc.setTextColor(15, 30, 54);
     doc.setFontSize(10.5);
     doc.text(doc.splitTextToSize(c.nombre, w - 12)[0], x + 6, y + 17.5);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
-    doc.setTextColor(63, 95, 99);
+    doc.setTextColor(74, 90, 114);
     const detalle = c.detalle === c.rol || c.detalle === "Estudiante" ? c.seccion ?? "" : c.seccion ? `${c.detalle} · ${c.seccion}` : c.detalle;
     doc.text(doc.splitTextToSize(`${c.rol} · ${detalle}`, w - 12)[0], x + 6, y + 22);
 
-    doc.setTextColor(11, 46, 51);
+    doc.setTextColor(15, 30, 54);
     doc.setFontSize(8);
     doc.text("Usuario (DNI)", x + 6, y + 29);
     doc.text("Contraseña temporal", x + w / 2, y + 29);
@@ -62,7 +62,7 @@ export async function descargarCredenciales(p: { colegio: string; titulo: string
 
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7);
-    doc.setTextColor(63, 95, 99);
+    doc.setTextColor(74, 90, 114);
     doc.text(doc.splitTextToSize(`Ingrese en ${p.direccionWeb}. La primera vez deberá elegir una contraseña propia. No comparta esta tarjeta.`, w - 12), x + 6, y + h - 7);
   });
 

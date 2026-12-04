@@ -110,7 +110,7 @@ function DialogoNuevaPersona({ onCerrar }: { onCerrar(): void }) {
 
   if (creada) {
     return <DialogoCredencial titulo="Cuenta creada" nombre={`${nombrePropio(f.nombres)} ${nombrePropio(f.apellidos)}`} dni={creada.dni}
-      email={f.email.trim().toLowerCase() || null} clave={creada.clave} onCerrar={() => navegar(creada.id)} />;
+      email={f.email.trim().toLowerCase() || null} clave={creada.clave} onCerrar={() => navegar(creada.id)} rol="Personal del colegio" />;
   }
 
   return (
@@ -262,7 +262,7 @@ export function FichaPersonal() {
         )}
         {nuevaClave && (
           <DialogoCredencial titulo="Contraseña restablecida" nombre={`${persona.nombres} ${persona.apellidos}`} dni={persona.dni}
-            email={persona.email} clave={nuevaClave} onCerrar={() => setNuevaClave(null)} />
+            email={persona.email} clave={nuevaClave} onCerrar={() => setNuevaClave(null)} rol="Personal del colegio" />
         )}
         <div className="flex justify-center pt-2"><BotonRegresar a="/configuracion/personal" /></div>
       </Contenido>

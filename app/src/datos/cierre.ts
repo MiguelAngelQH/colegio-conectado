@@ -89,9 +89,9 @@ export async function resumenAsistencia(seccionId: string): Promise<Map<string, 
 
 // ------------------------------------------------------------------ acta de evaluación (PDF)
 
-const TEAL: [number, number, number] = [11, 110, 106];
+const AZUL: [number, number, number] = [30, 58, 138];
 const COLOR: Record<string, [number, number, number]> = { AD: [29, 79, 145], A: [91, 155, 213], B: [240, 149, 106], C: [184, 50, 42] };
-const TEXTO: Record<string, [number, number, number]> = { AD: [255, 255, 255], A: [11, 46, 51], B: [11, 46, 51], C: [255, 255, 255] };
+const TEXTO: Record<string, [number, number, number]> = { AD: [255, 255, 255], A: [15, 30, 54], B: [15, 30, 54], C: [255, 255, 255] };
 
 /** Acta de evaluación de una o varias secciones: nivel final por competencia y situación final. */
 export async function descargarActas(d: DatosCierre, seccionIds: string[], nombreArchivo: string) {
@@ -110,7 +110,7 @@ export async function descargarActas(d: DatosCierre, seccionIds: string[], nombr
       .sort((a, b) => a.orden - b.orden);
     const comps = areasConNotas.map((a) => ({ area: a, comps: d.competencias.filter((c) => c.area_id === a.id).sort((x, y) => x.orden - y.orden) }));
 
-    doc.setFillColor(...TEAL);
+    doc.setFillColor(...AZUL);
     doc.rect(0, 0, ancho, 20, "F");
     dibujarInsignia(doc, colegio?.insignia, ancho - 20, 2, 16);
     doc.setTextColor(255, 255, 255);
@@ -140,8 +140,8 @@ export async function descargarActas(d: DatosCierre, seccionIds: string[], nombr
 
     autoTable(doc, {
       startY: 25, head: [cab1, cab2] as never, body: cuerpo, theme: "grid",
-      styles: { fontSize: 6.5, cellPadding: 0.9, halign: "center", lineColor: [200, 214, 216], lineWidth: 0.15, textColor: [11, 46, 51] },
-      headStyles: { fillColor: TEAL, textColor: 255, fontStyle: "bold", fontSize: 6.5 },
+      styles: { fontSize: 6.5, cellPadding: 0.9, halign: "center", lineColor: [200, 214, 216], lineWidth: 0.15, textColor: [15, 30, 54] },
+      headStyles: { fillColor: AZUL, textColor: 255, fontStyle: "bold", fontSize: 6.5 },
       columnStyles: { 0: { cellWidth: 7 }, 1: { cellWidth: 58, halign: "left" }, [cab2.length + 2]: { cellWidth: 26, fontStyle: "bold" } },
       didParseCell: (c) => {
         const v = String(c.cell.raw ?? "");
@@ -155,7 +155,7 @@ export async function descargarActas(d: DatosCierre, seccionIds: string[], nombr
 
     let y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 5;
     doc.setFontSize(7);
-    doc.setTextColor(63, 95, 99);
+    doc.setTextColor(74, 90, 114);
     const leyenda = comps.map((x) => `${x.area.codigo}: ${x.area.nombre}`).join(" · ");
     doc.text(doc.splitTextToSize(`${leyenda}. C1, C2...: competencias del área en el orden del CNEB. Nivel final: el del último periodo evaluado. ${Object.entries(NOMBRE_SITUACION).map(([k, v]) => `${k}: ${v}`).join(" · ")}.`, ancho - 24), 12, y);
     y += 16;
@@ -164,7 +164,7 @@ export async function descargarActas(d: DatosCierre, seccionIds: string[], nombr
       y = 30;
     }
     doc.setDrawColor(120, 140, 145);
-    doc.setTextColor(11, 46, 51);
+    doc.setTextColor(15, 30, 54);
     [[ancho * 0.3, "Tutor(a)"], [ancho * 0.7, "Director(a)"]].forEach(([x, cargo]) => {
       doc.line((x as number) - 35, y, (x as number) + 35, y);
       doc.text(String(cargo), x as number, y + 4, { align: "center" });

@@ -7,7 +7,7 @@ import { dibujarInsignia } from "./insignia";
 
 const ANCHO = 85.6;
 const ALTO = 54;
-const TEAL: [number, number, number] = [11, 110, 106];
+const AZUL: [number, number, number] = [30, 58, 138];
 
 export async function descargarCarnes(seccionIds: string[], nombreArchivo: string) {
   const [{ jsPDF }, QR] = await Promise.all([import("jspdf"), import("qrcode")]);
@@ -37,7 +37,7 @@ export async function descargarCarnes(seccionIds: string[], nombreArchivo: strin
     doc.setDrawColor(200, 214, 216);
     doc.setLineWidth(0.2);
     doc.roundedRect(x, y, ANCHO, ALTO, 3, 3, "S");
-    doc.setFillColor(...TEAL);
+    doc.setFillColor(...AZUL);
     doc.roundedRect(x, y, ANCHO, 12, 3, 3, "F");
     doc.rect(x, y + 6, ANCHO, 6, "F");
 
@@ -52,7 +52,7 @@ export async function descargarCarnes(seccionIds: string[], nombreArchivo: strin
     doc.setFontSize(6);
     doc.text(`CARNÉ DE ESTUDIANTE ${anio.anio}`, x + 4, y + 9.5);
 
-    doc.setTextColor(11, 46, 51);
+    doc.setTextColor(15, 30, 54);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(9);
     doc.text(doc.splitTextToSize(e.apellidos.toUpperCase(), 46), x + 4, y + 19);
@@ -60,12 +60,12 @@ export async function descargarCarnes(seccionIds: string[], nombreArchivo: strin
     doc.setFontSize(8.5);
     doc.text(doc.splitTextToSize(e.nombres, 46), x + 4, y + 27);
     doc.setFontSize(7);
-    doc.setTextColor(63, 95, 99);
+    doc.setTextColor(74, 90, 114);
     doc.text(seccion.nombreLargo, x + 4, y + 38);
     if (e.dni) doc.text(`DNI ${e.dni}`, x + 4, y + 42.5);
     doc.setFont("courier", "bold");
     doc.setFontSize(8);
-    doc.setTextColor(11, 46, 51);
+    doc.setTextColor(15, 30, 54);
     doc.text(e.codigo_carne, x + 4, y + 49);
 
     // QR dibujado como vectores: nítido al imprimir y el PDF pesa decenas de KB en lugar de megas.
@@ -74,7 +74,7 @@ export async function descargarCarnes(seccionIds: string[], nombreArchivo: strin
     const celda = lado / modulos.size;
     const qx = x + ANCHO - 32;
     const qy = y + 16;
-    doc.setFillColor(11, 46, 51);
+    doc.setFillColor(15, 30, 54);
     for (let fila = 0; fila < modulos.size; fila++) {
       for (let col = 0; col < modulos.size; col++) {
         if (modulos.get(fila, col)) doc.rect(qx + col * celda, qy + fila * celda, celda + 0.02, celda + 0.02, "F");
@@ -82,7 +82,7 @@ export async function descargarCarnes(seccionIds: string[], nombreArchivo: strin
     }
     doc.setFont("helvetica", "normal");
     doc.setFontSize(5.5);
-    doc.setTextColor(63, 95, 99);
+    doc.setTextColor(74, 90, 114);
     doc.text("Asistencia", x + ANCHO - 18, y + 48.5, { align: "center" });
   }
   doc.save(nombreArchivo);
