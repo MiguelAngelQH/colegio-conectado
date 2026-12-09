@@ -1,13 +1,49 @@
+# Dependencias
 node_modules/
+
+# Compilaciones y cachés
 dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+.vite/
+.cache/
+*.zip
+
+# Variables de entorno y claves (solo se versionan .env.example y .env.demo)
 .env
 .env.local
+.env.*.local
+*.keystore
+*.jks
+
+# Registros y temporales
 *.log
+npm-debug.log*
 ~$*
-coverage/
-dev-dist/
-*.tsbuildinfo
-.claude/
+*.tmp
+
+# Datos locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Android (Capacitor)
+app/android/.gradle/
+app/android/local.properties
+app/android/app/build/
+app/android/build/
+
+# Editores y sistema operativo
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Documentación interna: solo se publican las capturas del README
+docs/*
+!docs/screenshots/
+
 # Archivos locales de Supabase CLI (proyecto vinculado)
 supabase/.temp/
 supabase/.branches/
