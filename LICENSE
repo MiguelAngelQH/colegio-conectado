@@ -1,0 +1,42 @@
+LICENCIA DE SOFTWARE PROPIETARIO
+Colegio Conectado
+
+Copyright (c) 2026 ZAYNØK. Todos los derechos reservados.
+
+1. TITULARIDAD
+El código fuente, el código compilado, el diseño, las imágenes, la documentación y
+demás componentes de Colegio Conectado (en adelante, "el Software") son propiedad
+exclusiva de ZAYNØK y están protegidos por las leyes de derechos de autor y de
+propiedad intelectual, incluido el Decreto Legislativo N.° 822 (Ley sobre el Derecho
+de Autor del Perú) y los tratados internacionales aplicables.
+
+2. LO QUE ESTÁ PERMITIDO
+Se permite, sin costo, descargar y ejecutar la versión de demostración publicada en
+las Releases de este repositorio, únicamente para conocer y evaluar el Software, con
+los datos de ejemplo que incluye y sin fines comerciales.
+
+Se permite ver el código fuente en este repositorio solo con fines de consulta.
+
+3. LO QUE NO ESTÁ PERMITIDO
+Sin una licencia comercial escrita otorgada por el titular, nadie puede:
+  a) copiar, reproducir o descargar el código fuente para usarlo, total o
+     parcialmente;
+  b) modificar, adaptar, traducir o crear obras derivadas del Software;
+  c) compilar, instalar, publicar u operar el Software, o cualquier versión derivada,
+     con datos reales de un colegio, institución u organización;
+  d) distribuir, sublicenciar, vender, alquilar, prestar u ofrecer el Software como
+     servicio;
+  e) eliminar o alterar los avisos de derechos de autor y de esta licencia.
+
+4. LICENCIA COMERCIAL
+El uso del Software en un colegio o institución requiere adquirir una licencia
+comercial. Para solicitarla, contacte al titular a través de su perfil de GitHub:
+https://github.com/MiguelAngelQH
+
+5. SIN GARANTÍA
+La versión de demostración se entrega "tal cual", sin garantías de ningún tipo. El
+titular no es responsable por daños derivados de su uso.
+
+6. TERMINACIÓN
+Cualquier uso que incumpla esta licencia la termina automáticamente y obliga a dejar
+de usar y a eliminar toda copia del Software.

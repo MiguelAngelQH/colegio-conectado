@@ -14,6 +14,7 @@
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?logo=supabase&logoColor=white)
+[![Licencia](https://img.shields.io/badge/licencia-propietaria-b91c1c)](LICENSE)
 
 <img src="docs/screenshots/02-inicio-direccion.webp" alt="Inicio de la dirección con el asistente Tu día" width="100%" />
 
@@ -33,6 +34,7 @@
 - [Puesta en producción](#puesta-en-producción)
 - [Estructura del proyecto](#estructura-del-proyecto)
 - [Tests](#tests)
+- [Licencia](#licencia)
 - [Créditos y licencias de terceros](#créditos-y-licencias-de-terceros)
 
 ---
@@ -223,6 +225,9 @@ Postgres aplica los permisos por rol en cada fila, así que la seguridad no depe
 
 ### Probar la demostración
 
+La demostración es gratuita y sirve para conocer y evaluar el sistema con datos de ejemplo. Usarlo con datos reales
+de un colegio requiere una [licencia comercial](#licencia).
+
 1. Descargue `colegio-conectado-demo-v1.0.0.zip` desde la [última versión](https://github.com/MiguelAngelQH/colegio-conectado/releases/latest).
 2. Descomprímalo y sirva la carpeta con cualquier servidor estático. Por ejemplo, con Node.js instalado:
    ```bash
@@ -253,6 +258,9 @@ conexión.
 
 ## Compilar desde el código
 
+> Compilar, modificar o instalar el sistema requiere una [licencia comercial](#licencia). Esta sección es para
+> quienes ya la tienen.
+
 Requisitos: Node.js 20 o superior.
 
 ```bash
@@ -275,6 +283,8 @@ npm run dev:demo     # demostración en http://localhost:5173 con datos de ejemp
 ---
 
 ## Puesta en producción
+
+> La puesta en producción para un colegio se hace con una [licencia comercial](#licencia).
 
 1. **Supabase.** Cree un proyecto (región São Paulo, la más cercana al Perú). En *Authentication → Sign In / Providers*
    desactive **Allow new users to sign up**: las cuentas las crea la dirección. Desde la carpeta del repositorio:
@@ -348,6 +358,21 @@ Son 194 pruebas en 23 archivos que corren en cada cambio con GitHub Actions.
 | SQL (PGlite) | Migraciones reales en un Postgres en memoria: permisos por rol, acceso por año activo, privacidad de mensajes e informes, año cerrado y auditoría |
 | Documentos | Registro auxiliar y de asistencia en el formato del colegio, exportación al SIAGIE, paquete de respaldo |
 | Demostración | Ingreso con las cuentas de prueba y cierre del año sobre los datos de ejemplo |
+
+---
+
+## Licencia
+
+**Software propietario. Copyright (c) 2026 ZAYNØK. Todos los derechos reservados.**
+
+| Se permite | No se permite sin licencia comercial |
+|---|---|
+| Descargar y usar la demostración de las Releases para conocer el sistema | Copiar, modificar o crear versiones derivadas del código |
+| Ver el código en este repositorio como consulta | Instalar u operar el sistema con datos reales de un colegio |
+| | Distribuir, vender u ofrecer el sistema como servicio |
+
+Para adquirir una licencia para su colegio o institución, contacte al autor desde su perfil de
+[GitHub](https://github.com/MiguelAngelQH). El texto completo está en [LICENSE](LICENSE).
 
 ---
 
