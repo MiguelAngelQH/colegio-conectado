@@ -58,10 +58,10 @@ export function TuDia({ usuario, className, style }: { usuario: Usuario; classNa
                   <span className={cx("gema h-10 w-10 shrink-0", tono)}><Icono className="relative z-10 h-[18px] w-[18px]" aria-hidden /></span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">
-                      <span className="truncate text-sm font-semibold">{s.titulo}</span>
+                      <span className="line-clamp-2 text-sm font-semibold sm:truncate">{s.titulo}</span>
                       {urgente && <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[0.62rem] font-bold uppercase tracking-wide text-amber-800">Urgente</span>}
                     </span>
-                    <span className="block truncate text-xs text-tinta-suave">{s.detalle}</span>
+                    <span className="line-clamp-2 block text-xs text-tinta-suave sm:truncate">{s.detalle}</span>
                   </span>
                   <span className="hidden shrink-0 items-center gap-1 text-xs font-semibold text-blue-700 sm:flex">
                     {s.accion} <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
