@@ -103,7 +103,7 @@ describe("tema según la hora", () => {
 
 describe("buscador", () => {
   it("encuentra sin importar tildes, mayúsculas ni el orden de las palabras", async () => {
-    const { coincide } = await import("../src/ui/Buscador");
+    const { coincide } = await import("../src/dominio/texto");
     expect(coincide("García Pérez, María", "maria garcia")).toBeGreaterThan(0);
     expect(coincide("Registro de notas", "NOTAS")).toBeGreaterThan(0);
     expect(coincide("Registro de notas", "asistencia")).toBe(-1);

@@ -7,6 +7,7 @@ import { ArrowDown, ArrowUp, CornerDownLeft, GraduationCap, House, RefreshCw, Se
 import { db, useApp } from "@/app/contexto";
 import { menuPara, type ItemMenu } from "@/app/menu";
 import { vivas } from "@/db/repositorio";
+import { coincide } from "@/dominio/texto";
 import { cx } from "./componentes";
 
 interface Resultado {
@@ -16,23 +17,6 @@ interface Resultado {
   ruta: string;
   icono: LucideIcon;
   grupo: "Páginas" | "Estudiantes";
-}
-
-/** Sin tildes ni mayúsculas, para que "garcia" encuentre "García". */
-export const normalizar = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-
-/** Cada palabra buscada debe aparecer en el texto (en cualquier orden). Devuelve una puntuación o -1. */
-export function coincide(texto: string, consulta: string): number {
-  const t = normalizar(texto);
-  const palabras = normalizar(consulta).split(/\s+/).filter(Boolean);
-  if (!palabras.length) return 0;
-  let puntos = 0;
-  for (const p of palabras) {
-    const i = t.indexOf(p);
-    if (i < 0) return -1;
-    puntos += i === 0 || t[i - 1] === " " ? 3 : 1; // vale más si empieza una palabra
-  }
-  return puntos;
 }
 
 const todos = (items: ItemMenu[]): ItemMenu[] => items.flatMap((i) => (i.hijos ? i.hijos : [i]));

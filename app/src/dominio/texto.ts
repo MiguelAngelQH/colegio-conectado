@@ -59,3 +59,20 @@ function fechaValida(a: number, m: number, d: number): string | null {
   if (f.getUTCFullYear() !== a || f.getUTCMonth() !== m - 1 || f.getUTCDate() !== d) return null;
   return f.toISOString().slice(0, 10);
 }
+
+/**
+ * Búsqueda tolerante: cada palabra de la consulta debe aparecer en el texto, en cualquier orden y sin importar
+ * tildes ni mayúsculas. Devuelve una puntuación (más alta si la palabra empieza una palabra del texto) o -1.
+ */
+export function coincide(texto: string, consulta: string): number {
+  const t = normalizar(texto);
+  const palabras = normalizar(consulta).split(" ").filter(Boolean);
+  if (!palabras.length) return 0;
+  let puntos = 0;
+  for (const p of palabras) {
+    const i = t.indexOf(p);
+    if (i < 0) return -1;
+    puntos += i === 0 || t[i - 1] === " " ? 3 : 1;
+  }
+  return puntos;
+}
